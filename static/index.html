@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>yt-dlp Web UI</title>
+  <link rel="stylesheet" href="/static/style.css?v=4">
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <h1>yt-dlp Web UI</h1>
+      <p>Локальное скачивание видео и аудио с YouTube</p>
+    </header>
+
+    <section class="panel">
+      <form id="download-form" class="download-form">
+        <label for="url">URL YouTube</label>
+        <input id="url" name="url" type="text" placeholder="https://youtu.be/..." autocomplete="off">
+
+        <div class="grid">
+          <label>
+            Формат
+            <select id="format" name="format">
+              <option value="mp4_1080p">MP4 1080p</option>
+              <option value="mp4_720p">MP4 720p</option>
+              <option value="mp3">MP3</option>
+              <option value="flac">FLAC</option>
+            </select>
+          </label>
+
+          <label class="checkbox">
+            <input id="playlist" name="playlist" type="checkbox">
+            <span>Скачать весь плейлист</span>
+          </label>
+        </div>
+
+        <div class="actions">
+          <button id="download-button" class="primary" type="submit">Скачать</button>
+          <button id="cancel-button" class="secondary" type="button" disabled>Отмена</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel progress-panel">
+      <div class="status-row">
+        <span id="status">Ожидание</span>
+        <span id="speed"></span>
+      </div>
+      <div class="progress-bar" aria-label="Прогресс скачивания">
+        <div id="progress-fill"></div>
+      </div>
+      <div id="file-ready" class="file-ready" hidden>
+        <strong id="file-ready-message">Файл готов</strong>
+        <span id="file-ready-path"></span>
+      </div>
+      <pre id="log" class="log"></pre>
+    </section>
+
+    <section class="panel">
+      <div class="tabs">
+        <button class="tab active" type="button" data-tab="history">История</button>
+        <button class="tab" type="button" data-tab="settings">Настройки</button>
+      </div>
+
+      <div id="history-tab" class="tab-panel active">
+        <div class="history-toolbar">
+          <button id="clear-history-button" class="danger" type="button">Очистить историю</button>
+        </div>
+        <div id="history-list" class="history-list"></div>
+      </div>
+
+      <div id="settings-tab" class="tab-panel">
+        <form id="settings-form" class="settings-form">
+          <label>
+            Папка сохранения
+            <input id="output-dir" type="text" placeholder="downloads">
+          </label>
+
+          <label>
+            Путь к cookies.txt
+            <input id="cookies-path" type="text" placeholder="C:\path\to\cookies.txt">
+          </label>
+
+          <label>
+            Формат по умолчанию
+            <select id="default-format">
+              <option value="mp4_1080p">MP4 1080p</option>
+              <option value="mp4_720p">MP4 720p</option>
+              <option value="mp3">MP3</option>
+              <option value="flac">FLAC</option>
+            </select>
+          </label>
+
+          <button class="secondary" type="submit">Сохранить настройки</button>
+          <span id="settings-status"></span>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js?v=3"></script>
+</body>
+</html>
